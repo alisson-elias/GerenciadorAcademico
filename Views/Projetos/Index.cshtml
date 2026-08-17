@@ -1,0 +1,53 @@
+﻿@model List<GerenciadorAcademico.Models.Projeto>
+
+@{
+    ViewData["Title"] = "Projetos Acadêmicos";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Projetos Acadêmicos</h1>
+        <p>Gerencie os projetos cadastrados.</p>
+    </div>
+    <a asp-action="Cadastrar" class="button">Novo projeto</a>
+</div>
+
+@if (TempData["Mensagem"] is not null)
+{
+    <div class="alert success">
+        @TempData["Mensagem"]
+    </div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="empty">Nenhum projeto cadastrado.</div>
+}
+else
+{
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Carga horária</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var projeto in Model)
+                {
+                    <tr>
+                        <td>@projeto.Titulo</td>
+                        <td>@projeto.CargaHoraria horas</td>
+                        <td class="actions">
+                            <a asp-action="Detalhes" asp-route-id="@projeto.Id">Detalhes</a>
+                            <a asp-action="Editar" asp-route-id="@projeto.Id">Editar</a>
+                            <a class="danger-link" asp-action="Excluir" asp-route-id="@projeto.Id">Excluir</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
