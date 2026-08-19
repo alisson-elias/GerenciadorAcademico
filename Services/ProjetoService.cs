@@ -22,7 +22,24 @@ public class ProjetoService : IProjetoService
             CargaHoraria = 60
         }
     ];
+    public List<Projeto> Ordenar(IEnumerable<Projeto> projetos, string? ordenarPor)
+    {
+        return ordenarPor?.ToLowerInvariant() switch
+        {
+            "titulo" => projetos.OrderBy(projeto => projeto.Titulo).ToList(),
+            "cargahoraria" => projetos.OrderBy(projeto => projeto.CargaHoraria).ToList(),
+            _ => projetos.ToList()
+        };
+    }
+    public List<Projeto> PesquisarPorTitulo(string? titulo)
+    {
+        if (string.IsNullOrWhiteSpace(titulo))
+            return Listar();
 
+        return _projetos
+            .Where(projeto => projeto.Titulo.Contains(titulo, StringComparison.CurrentCultureIgnoreCase))
+            .ToList();
+    }
     public List<Projeto> Listar()
     {
         return _projetos;

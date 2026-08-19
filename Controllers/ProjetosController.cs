@@ -8,15 +8,24 @@ public class ProjetosController : Controller
 {
     private readonly IProjetoService _projetoService;
 
+    public IActionResult Index(string? pesquisa, string? ordenarPor)
+    {
+        var projetos = _projetoService.PesquisarPorTitulo(pesquisa);
+        projetos = _projetoService.Ordenar(projetos, ordenarPor);
+
+        var model = new ProjetosIndexViewModel
+        {
+            Projetos = projetos,
+            TextoPesquisa = pesquisa,
+            QuantidadeTotal = projetos.Count,
+            OrdenarPor = ordenarPor
+        };
+
+        return View(model);
+    }
     public ProjetosController(IProjetoService projetoService)
     {
         _projetoService = projetoService;
-    }
-
-    public IActionResult Index()
-    {
-        var projetos = _projetoService.Listar();
-        return View(projetos);
     }
 
     public IActionResult Detalhes(int id)
